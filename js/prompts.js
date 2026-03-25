@@ -1,0 +1,350 @@
+// ── prompts.js ── AI prompt builders
+
+const SINGLE_COUNTRY_PROMPT = (country) => `You are a world-class geopolitical intelligence analyst. Provide a comprehensive 200-point intelligence report on ${country.name} ${country.flag}.
+
+CRITICAL: Return ONLY valid JSON — no markdown, no code fences, no preamble. The JSON must strictly follow this schema.
+
+Return this exact JSON structure:
+
+{
+  "overview": {
+    "official_name": "string",
+    "common_name": "string",
+    "capital": "string",
+    "largest_city": "string",
+    "continent": "string",
+    "region": "string",
+    "official_languages": ["string"],
+    "national_motto": "string",
+    "flag_description": "string",
+    "national_symbol": "string",
+    "quick_stats": {
+      "population": "string",
+      "area": "string",
+      "gdp_nominal": "string",
+      "gdp_per_capita": "string",
+      "currency": "string",
+      "government_type": "string",
+      "independence_date": "string",
+      "un_member_since": "string"
+    }
+  },
+  "geography": {
+    "total_area_km2": "string",
+    "land_area": "string",
+    "water_area": "string",
+    "bordering_countries": ["string"],
+    "coastline_km": "string",
+    "highest_point": "string",
+    "lowest_point": "string",
+    "major_rivers": ["string"],
+    "major_lakes": ["string"],
+    "climate_type": "string",
+    "seasonal_variations": "string",
+    "natural_resources": ["string"],
+    "forest_coverage_pct": "string",
+    "biodiversity_hotspot": "string",
+    "national_parks": ["string"],
+    "major_environmental_issues": ["string"],
+    "natural_disasters": ["string"],
+    "agricultural_zones": "string",
+    "urban_vs_rural": "string",
+    "renewable_resource_potential": "string"
+  },
+  "demographics": {
+    "total_population": "string",
+    "population_density": "string",
+    "population_growth_rate": "string",
+    "median_age": "string",
+    "birth_rate": "string",
+    "death_rate": "string",
+    "life_expectancy": "string",
+    "gender_ratio": "string",
+    "urban_population_pct": "string",
+    "literacy_rate": "string",
+    "major_ethnic_groups": ["string"],
+    "migration_trend": "string",
+    "household_size": "string",
+    "refugee_statistics": "string",
+    "minority_populations": ["string"]
+  },
+  "government": {
+    "government_type": "string",
+    "constitution_details": "string",
+    "head_of_state": "string",
+    "head_of_government": "string",
+    "political_system": "string",
+    "major_political_parties": ["string"],
+    "election_system": "string",
+    "legislature_structure": "string",
+    "judicial_system": "string",
+    "administrative_divisions": "string",
+    "voting_rights": "string",
+    "political_stability_index": "string",
+    "corruption_perception_index": "string",
+    "press_freedom_index": "string",
+    "foreign_policy_orientation": "string",
+    "defense_alliances": ["string"],
+    "military_structure": "string",
+    "defense_budget": "string",
+    "human_rights_status": "string"
+  },
+  "economy": {
+    "gdp_nominal": "string",
+    "gdp_ppp": "string",
+    "gdp_growth_rate": "string",
+    "gdp_per_capita": "string",
+    "inflation_rate": "string",
+    "unemployment_rate": "string",
+    "poverty_rate": "string",
+    "currency": "string",
+    "central_bank": "string",
+    "major_industries": ["string"],
+    "agricultural_output": "string",
+    "industrial_output_pct_gdp": "string",
+    "service_sector_pct_gdp": "string",
+    "top_exports": ["string"],
+    "top_imports": ["string"],
+    "top_trade_partners": ["string"],
+    "balance_of_trade": "string",
+    "foreign_reserves": "string",
+    "public_debt_pct_gdp": "string",
+    "gini_index": "string",
+    "ease_of_doing_business": "string",
+    "innovation_index": "string",
+    "tourism_revenue": "string",
+    "startup_ecosystem": "string",
+    "stock_market": "string",
+    "economic_challenges": ["string"]
+  },
+  "infrastructure": {
+    "road_network_km": "string",
+    "railway_network_km": "string",
+    "major_airports": ["string"],
+    "major_seaports": ["string"],
+    "internet_penetration_pct": "string",
+    "mobile_penetration_pct": "string",
+    "electricity_access_pct": "string",
+    "water_supply_access_pct": "string",
+    "sanitation_access_pct": "string",
+    "smart_cities": ["string"],
+    "renewable_energy_pct": "string",
+    "digital_infrastructure": "string",
+    "logistics_performance_index": "string"
+  },
+  "education": {
+    "education_system": "string",
+    "school_enrollment_primary": "string",
+    "school_enrollment_secondary": "string",
+    "higher_education_enrollment": "string",
+    "top_universities": ["string"],
+    "government_education_spending_pct_gdp": "string",
+    "stem_development": "string",
+    "vocational_training": "string",
+    "innovation_hubs": ["string"],
+    "scientific_achievements": ["string"],
+    "brain_drain_gain": "string"
+  },
+  "health": {
+    "healthcare_system": "string",
+    "health_expenditure_pct_gdp": "string",
+    "infant_mortality_rate": "string",
+    "maternal_mortality_rate": "string",
+    "vaccination_coverage": "string",
+    "major_diseases": ["string"],
+    "mental_health_awareness": "string",
+    "health_insurance_coverage": "string",
+    "doctors_per_1000": "string",
+    "life_quality_index": "string",
+    "pandemic_response": "string"
+  },
+  "culture": {
+    "major_religions": ["string"],
+    "cultural_diversity_score": "string",
+    "major_traditions": ["string"],
+    "major_festivals": ["string"],
+    "national_cuisine": ["string"],
+    "traditional_clothing": "string",
+    "languages_dialects": ["string"],
+    "arts_music_dance": ["string"],
+    "notable_literature": ["string"],
+    "cinema_industry": "string",
+    "social_norms": "string",
+    "family_structure": "string",
+    "cultural_heritage_sites": ["string"],
+    "unesco_sites": ["string"]
+  },
+  "sports": {
+    "popular_sports": ["string"],
+    "national_sport": "string",
+    "olympic_medals_total": "string",
+    "fifa_ranking": "string",
+    "major_stadiums": ["string"],
+    "sports_achievements": ["string"]
+  },
+  "global_presence": {
+    "international_organizations": ["string"],
+    "diplomatic_relations_count": "string",
+    "global_influence_index": "string",
+    "climate_commitments": ["string"],
+    "un_security_council": "string",
+    "foreign_aid_given_or_received": "string",
+    "national_holidays": ["string"],
+    "future_challenges": ["string"],
+    "strategic_vision": "string"
+  }
+}
+
+Populate ALL fields with accurate, specific data for ${country.name}. Be precise with numbers and dates.`;
+
+const COMPARE_PROMPT = (countryA, countryB) => `You are a world-class geopolitical analyst. Provide a comprehensive bilateral relations analysis between ${countryA.name} ${countryA.flag} and ${countryB.name} ${countryB.flag}.
+
+CRITICAL: Return ONLY valid JSON — no markdown, no code fences, no preamble.
+
+Return this exact JSON structure:
+
+{
+  "overview": {
+    "country_a": "${countryA.name}",
+    "country_b": "${countryB.name}",
+    "relationship_type": "string (e.g. Strategic Partners, Rivals, Neutral, Allied, etc.)",
+    "diplomatic_recognition": "string",
+    "relations_established_year": "string",
+    "relationship_score": number (1-10, 10 being best),
+    "relationship_summary": "string (2-3 sentences)",
+    "strategic_importance_a_to_b": "string",
+    "strategic_importance_b_to_a": "string",
+    "geographic_proximity": "string",
+    "shared_regional_groups": ["string"],
+    "historical_perception": "string"
+  },
+  "diplomacy": {
+    "embassy_a_in_b": "string",
+    "embassy_b_in_a": "string",
+    "diplomatic_missions": "string",
+    "bilateral_meetings_frequency": "string",
+    "strategic_dialogues": ["string"],
+    "agreements_signed": ["string"],
+    "mous": ["string"],
+    "visa_agreement": "string",
+    "diplomatic_tensions": ["string"],
+    "track_2_diplomacy": "string",
+    "cultural_diplomacy": "string",
+    "crisis_communication": "string",
+    "soft_power_tools": ["string"],
+    "recent_diplomatic_events": ["string"]
+  },
+  "defense": {
+    "defense_alliance_status": "string",
+    "military_cooperation": "string",
+    "joint_exercises": ["string"],
+    "intelligence_sharing": "string",
+    "counter_terrorism": "string",
+    "border_disputes": "string",
+    "military_aid": "string",
+    "arms_trade": "string",
+    "cybersecurity_cooperation": "string",
+    "maritime_security": "string",
+    "conflict_history": ["string"],
+    "ceasefire_agreements": ["string"],
+    "strategic_deterrence": "string",
+    "security_challenges": ["string"]
+  },
+  "economy": {
+    "bilateral_trade_volume": "string",
+    "trade_balance": "string",
+    "major_exports_a_to_b": ["string"],
+    "major_exports_b_to_a": ["string"],
+    "trade_agreements": ["string"],
+    "fdi_a_to_b": "string",
+    "fdi_b_to_a": "string",
+    "joint_ventures": ["string"],
+    "energy_trade": "string",
+    "technology_trade": "string",
+    "agricultural_trade": "string",
+    "economic_sanctions": "string",
+    "trade_disputes": ["string"],
+    "supply_chain_integration": "string",
+    "economic_corridors": ["string"],
+    "future_trade_potential": "string"
+  },
+  "energy": {
+    "oil_trade": "string",
+    "gas_cooperation": "string",
+    "renewable_energy_cooperation": "string",
+    "nuclear_cooperation": "string",
+    "electricity_trade": "string",
+    "mineral_trade": "string",
+    "energy_security_cooperation": "string",
+    "joint_energy_projects": ["string"],
+    "resource_conflicts": "string",
+    "energy_investments": "string"
+  },
+  "culture": {
+    "cultural_exchange_programs": ["string"],
+    "student_exchange": "string",
+    "diaspora_a_in_b": "string",
+    "diaspora_b_in_a": "string",
+    "tourism_a_to_b": "string",
+    "tourism_b_to_a": "string",
+    "media_exchange": "string",
+    "educational_collaborations": ["string"],
+    "religious_connections": "string",
+    "shared_heritage": "string",
+    "people_to_people_ties": "string",
+    "sister_cities": ["string"],
+    "cultural_conflicts": "string",
+    "sports_relations": "string"
+  },
+  "history": {
+    "first_contact": "string",
+    "colonial_connections": "string",
+    "wars_fought": ["string"],
+    "peace_treaties": ["string"],
+    "historical_alliances": ["string"],
+    "cold_war_alignment": "string",
+    "post_cold_war_changes": "string",
+    "major_agreements_timeline": ["string"],
+    "historical_disputes": ["string"],
+    "historical_grievances": ["string"],
+    "reconciliation_efforts": "string",
+    "legacy_issues": ["string"]
+  },
+  "multilateral": {
+    "shared_memberships": ["string"],
+    "un_voting_alignment": "string",
+    "climate_cooperation": "string",
+    "peacekeeping_missions": ["string"],
+    "global_health_cooperation": "string",
+    "trade_bloc_participation": ["string"],
+    "tech_alliances": ["string"],
+    "space_collaboration": "string",
+    "sanctions_alignment": "string",
+    "global_conflict_positions": "string"
+  },
+  "perception": {
+    "media_portrayal_a_of_b": "string",
+    "media_portrayal_b_of_a": "string",
+    "public_opinion_a_on_b": "string",
+    "public_opinion_b_on_a": "string",
+    "soft_power_influence": "string",
+    "information_warfare": "string",
+    "cultural_stereotypes": "string",
+    "academic_discourse": "string"
+  },
+  "future": {
+    "strategic_goals": ["string"],
+    "emerging_opportunities": ["string"],
+    "potential_conflicts": ["string"],
+    "trade_growth_forecast": "string",
+    "security_risks": ["string"],
+    "tech_competition": "string",
+    "climate_cooperation_future": "string",
+    "diplomatic_challenges": ["string"],
+    "alliance_potential": "string",
+    "trajectory": "string",
+    "trajectory_score_change": "string"
+  }
+}
+
+Provide accurate, specific data about the actual relationship between ${countryA.name} and ${countryB.name}.`;

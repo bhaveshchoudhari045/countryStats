@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geopolitica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Animated background -->
+  <div class="bg-layer">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-lines"></div>
+  </div>
+
+  <!-- Main App -->
+  <div class="app" id="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-wrap">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">GEOPOLITICA</span>
+      </div>
+      <div class="header-tag" title="Click to configure AI provider">⚙ AI SETTINGS</div>
+    </header>
+
+    <!-- ─────────── SCREEN 1: Country Search ─────────── -->
+    <section class="screen active" id="screen-search">
+      <div class="screen-inner">
+        <h1 class="hero-title">
+          <span class="title-line">Explore</span>
+          <span class="title-line accent"><em>Any Nation</em></span>
+        </h1>
+        <p class="hero-sub">200-point intelligence reports on any country in the world</p>
+
+        <div class="search-container">
+          <div class="search-box" id="search-box">
+            <span class="search-icon">⊕</span>
+            <input
+              type="text"
+              id="country-input"
+              placeholder="Search a country…"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <span class="search-clear" id="search-clear" style="display:none">✕</span>
+          </div>
+          <ul class="dropdown" id="dropdown" role="listbox"></ul>
+        </div>
+
+        <div class="selected-pill" id="selected-pill" style="display:none">
+          <span class="pill-flag" id="pill-flag"></span>
+          <span class="pill-name" id="pill-name"></span>
+          <button class="pill-remove" id="pill-remove">✕</button>
+        </div>
+
+        <div class="action-buttons" id="action-buttons" style="display:none">
+          <button class="btn-action btn-primary" id="btn-single">
+            <span class="btn-icon">◈</span>
+            <span class="btn-label">
+              <span class="btn-title">Country Profile</span>
+              <span class="btn-desc">200-point intelligence report</span>
+            </span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <button class="btn-action btn-secondary" id="btn-compare">
+            <span class="btn-icon">⇌</span>
+            <span class="btn-label">
+              <span class="btn-title">Compare Relations</span>
+              <span class="btn-desc">Bilateral relationship analysis</span>
+            </span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────── SCREEN 2: Compare — Pick Second Country ─────────── -->
+    <section class="screen" id="screen-compare-pick">
+      <div class="screen-inner">
+        <button class="back-btn" id="back-from-compare">← Back</button>
+        <h2 class="section-title">Select <em>Second Country</em></h2>
+        <p class="section-sub">Compare bilateral relations between <strong id="compare-country-a-name"></strong> and…</p>
+
+        <div class="search-container">
+          <div class="search-box" id="search-box-b">
+            <span class="search-icon">⊕</span>
+            <input
+              type="text"
+              id="country-input-b"
+              placeholder="Search second country…"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+          <ul class="dropdown" id="dropdown-b" role="listbox"></ul>
+        </div>
+
+        <div class="selected-pill" id="selected-pill-b" style="display:none">
+          <span class="pill-flag" id="pill-flag-b"></span>
+          <span class="pill-name" id="pill-name-b"></span>
+          <button class="pill-remove" id="pill-remove-b">✕</button>
+        </div>
+
+        <button class="btn-action btn-primary full-width" id="btn-compare-go" style="display:none;margin-top:1.5rem">
+          <span class="btn-icon">⇌</span>
+          <span class="btn-label">
+            <span class="btn-title">Analyze Relationship</span>
+            <span class="btn-desc">200-point bilateral report</span>
+          </span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ─────────── SCREEN 3: Loading ─────────── -->
+    <section class="screen" id="screen-loading">
+      <div class="screen-inner loading-inner">
+        <div class="loader-globe">
+          <div class="globe-ring r1"></div>
+          <div class="globe-ring r2"></div>
+          <div class="globe-ring r3"></div>
+          <div class="globe-dot"></div>
+        </div>
+        <p class="loading-label" id="loading-label">Gathering intelligence…</p>
+        <div class="loading-steps" id="loading-steps">
+          <div class="lstep active" id="lstep-1">⬡ Querying AI systems</div>
+          <div class="lstep" id="lstep-2">⬡ Processing 200 data points</div>
+          <div class="lstep" id="lstep-3">⬡ Structuring intelligence report</div>
+          <div class="lstep" id="lstep-4">⬡ Rendering visualization</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────── SCREEN 4: Results ─────────── -->
+    <section class="screen" id="screen-results">
+      <div class="results-header">
+        <button class="back-btn" id="back-from-results">← New Search</button>
+        <div class="results-title-wrap">
+          <span class="results-flag" id="results-flag"></span>
+          <div>
+            <h2 class="results-title" id="results-title"></h2>
+            <p class="results-subtitle" id="results-subtitle"></p>
+          </div>
+        </div>
+        <div class="results-meta" id="results-meta"></div>
+      </div>
+
+      <nav class="tabs-nav" id="tabs-nav"></nav>
+      <div class="tabs-content" id="tabs-content"></div>
+    </section>
+
+  </div><!-- /.app -->
+
+  <!-- API / Provider Modal — dynamically built by app.js -->
+  <div class="modal-overlay" id="api-modal"></div>
+
+  <script src="js/countries.js"></script>
+  <script src="js/prompts.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
